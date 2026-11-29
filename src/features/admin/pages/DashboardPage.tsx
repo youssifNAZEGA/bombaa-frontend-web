@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/Card"
+<h2 className="text-xl font-bold text-text-primary mb-4">Tableau de bord</h2>
 
 export interface DashboardStats {
   title: string
