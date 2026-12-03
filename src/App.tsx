@@ -5,16 +5,14 @@ function Home() {
   return <div>Accueil</div>
 }
 
-function AdminPanel() {
-  return <DashboardPage />
-}
-
 export default function App() {
   return (
     <main className="min-h-screen bg-surface-default text-text-primary">
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<AdminPanel />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<DashboardPage />} />
+        </Route>
       </Routes>
     </main>
   )
