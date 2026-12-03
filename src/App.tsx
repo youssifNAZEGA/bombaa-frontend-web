@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom"
 import { DashboardPage } from "@/features/admin/pages/DashboardPage"
+import { AdminLayout } from "./components/layout/AdminLayout"
 
 function Home() {
   return <div>Accueil</div>
