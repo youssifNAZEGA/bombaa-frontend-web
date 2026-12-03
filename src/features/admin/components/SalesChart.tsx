@@ -7,7 +7,6 @@ export interface SalesChartProps {
     revenue: number[]
     orders?: number[]
   }
-  activePeriod: "week" | "month" | "year"
   width: number
   height: number
 }
@@ -22,40 +21,53 @@ export function SalesChart({
 
   const labels = data.labels
   const revenue = data.revenue
-  const hasOrders = !!(data.orders && data.orders.length > 0)
-  const orders = data.orders ?? []
+  const ordersData = data.orders ?? []
+  const hasOrders = ordersData.length > 0
+  const orders = ordersData
 
   const labelCount = labels.length
 
-  // Compute min/max for scales
-  const revenueMax = revenue.length > 0 ? Math.max(...revenue) : 0
-  const revenueMin = revenue.length > 0 ? Math.min(...revenue) : 0
+  // Guard: ensure we have valid data
+  const safeRevenue = revenue.length > 0 ? revenue : [0]
+  const safeOrders = hasOrders ? ordersData : []
+
+  // Compute min/max for scales with guards
+  const revenueMax = safeRevenue.length > 0 ? Math.max(...safeRevenue) : 0
+  const revenueMin = safeRevenue.length > 0 ? Math.min(...safeRevenue) : 0
 
   // Padding
   const pad = 20
-  const chartWidth = width - pad * 2
-  const chartHeight = height - pad * 2
+  // Ensure minimum chart dimensions
+  const chartWidth = Math.max(width - pad * 2, 100)
+  const chartHeight = Math.max(height - pad * 2, 100)
 
   // X scale: linear between pad and pad + chartWidth
   const x = (i: number) => {
     if (labelCount <= 1) return pad + chartWidth / 2
-    return pad + (i / Math.max(labelCount - 1, 1)) * chartWidth
+    // Guard against division by zero
+    const safeMax = Math.max(labelCount - 1, 1)
+    return pad + (i / safeMax) * chartWidth
   }
 
   // Y scale for revenue: maps value from [min, max] to [pad, pad + chartHeight]
   // Inverted: higher value = higher up (smaller y coordinate)
   const yRevenue = (value: number) => {
+    // Guard: if min === max, return center
     if (revenueMax === revenueMin) return pad + chartHeight / 2
-    return pad + ((revenueMax - value) / (revenueMax - revenueMin)) * chartHeight
+    // Guard: ensure value is finite
+    const safeValue = isFinite(value) ? value : 0
+    return pad + ((revenueMax - safeValue) / (revenueMax - revenueMin)) * chartHeight
   }
 
   // Y scale for orders (if available)
-  const ordersMax = hasOrders ? Math.max(...orders, 0) : 0
-  const ordersMin = hasOrders ? Math.min(...orders, 0) : 0
+  const ordersMax = hasOrders ? Math.max(...safeOrders) : 0
+  const ordersMin = hasOrders ? Math.min(...safeOrders) : 0
   const yOrders = hasOrders
     ? (value: number) => {
+        // Guard: if min === max, return center
         if (ordersMax === ordersMin) return pad + chartHeight / 2
-        return pad + ((ordersMax - value) / (ordersMax - ordersMin)) * chartHeight
+        const safeValue = isFinite(value) ? value : 0
+        return pad + ((ordersMax - safeValue) / (ordersMax - ordersMin)) * chartHeight
       }
     : null
 
@@ -66,9 +78,13 @@ export function SalesChart({
     if (!rect) return null
     const chartLeft = rect.left + pad
     const chartRight = rect.left + pad + chartWidth
+    // Guard: ensure valid range
+    if (chartRight <= chartLeft) return null
     if (clientX < chartLeft || clientX > chartRight) return null
     const relativeX = clientX - chartLeft
-    const proportion = Math.max(0, Math.min(1, relativeX / chartWidth))
+    // Guard: ensure positive width
+    const safeWidth = Math.max(chartRight - chartLeft, 1)
+    const proportion = Math.max(0, Math.min(1, relativeX / safeWidth))
     return Math.round(proportion * (labelCount - 1))
   }
 
@@ -81,14 +97,17 @@ export function SalesChart({
   // Generate SVG path for revenue line
   const generateRevenuePath = (): string => {
     if (labelCount === 0) return ""
-    const points = revenue.map((v, i) => `${x(i)},${yRevenue(v)}`)
+    // Ensure we have at least 2 points for a line
+    const points = safeRevenue.map((v, i) => `${x(i)},${yRevenue(v)}`)
+    // Close the path
     return `M${points.join("L")}L${pad + chartWidth},${pad + chartHeight}L${pad},${pad + chartHeight}Z`
   }
 
   // Generate SVG path for orders line (if available)
   const generateOrdersPath = (): string => {
     if (!hasOrders || labelCount === 0) return ""
-    const points = orders.map((v, i) => `${x(i)},${yOrders!(v)}`)
+    // Ensure we have at least 2 points
+    const points = safeOrders.map((v, i) => `${x(i)},${yOrders!(v)}`)
     return `M${points.join("L")}L${pad + chartWidth},${pad + chartHeight}L${pad},${pad + chartHeight}Z`
   }
 
@@ -142,7 +161,7 @@ export function SalesChart({
         )}
 
         {/* Data circles - Revenue */}
-        {revenue.map((value, i) => (
+        {safeRevenue.map((value, i) => (
           <circle
             key={i}
             cx={x(i)}
@@ -154,7 +173,7 @@ export function SalesChart({
         ))}
 
         {/* Data circles - Orders (if available) */}
-        {hasOrders && orders.map((value, i) => (
+        {hasOrders && safeOrders.map((value, i) => (
           <circle
             key={i}
             cx={x(i)}
@@ -168,7 +187,7 @@ export function SalesChart({
         ))}
 
         {/* Tooltip */}
-        {hoverIndex !== null && hoverIndex >= 0 && hoverIndex < labelCount && (
+        {hoverIndex !== null && hoverIndex >= 0 && hoverIndex < labelCount && labelCount > 0 && (
           <g>
             <rect
               x={x(hoverIndex) - 50}
@@ -195,7 +214,7 @@ export function SalesChart({
               textAnchor="middle"
               fill="currentColor"
             >
-              {revenue[hoverIndex].toLocaleString()} XOF
+              {revenue[hoverIndex]?.toLocaleString() ?? "0"} XOF
             </text>
           </g>
         )}
@@ -204,7 +223,8 @@ export function SalesChart({
         {hasOrders &&
           hoverIndex !== null &&
           hoverIndex >= 0 &&
-          hoverIndex < labelCount && (
+          hoverIndex < labelCount &&
+          labelCount > 0 && (
           <circle
             cx={x(hoverIndex)}
             cy={yOrders!(orders[hoverIndex])}

@@ -103,7 +103,6 @@ export function DashboardPage() {
         </h3>
         <SalesChart
           data={demoData[period as keyof typeof demoData]}
-          activePeriod={period}
           width={800}
           height={400}
         />
