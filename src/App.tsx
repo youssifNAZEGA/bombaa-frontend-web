@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom"
 import { DashboardPage } from "@/features/admin/pages/DashboardPage"
 import { AdminLayout } from "./components/layout/AdminLayout"
+import { ProductsPage } from "@/features/admin/pages/ProductsPage"
 
 function Home() {
   return <div>Accueil</div>
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardPage />} />
+          <Route path="/products" element={<ProductsPage />} />
         </Route>
       </Routes>
     </main>
