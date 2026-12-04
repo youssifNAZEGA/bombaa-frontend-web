@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/Card"
 import { Truck, Users, Box, Menu } from "lucide-react"
 import { ChartFilter } from "@/features/admin/components/ChartFilter"
 import { SalesChart } from "@/features/admin/components/SalesChart"
+import { RecentOrders } from "@/features/admin/components/RecentOrders"
 <h2 className="text-xl font-bold text-text-primary mb-4">Tableau de bord</h2>
 
 export interface DashboardStats {
@@ -107,6 +108,9 @@ export function DashboardPage() {
           height={400}
         />
       </div>
+
+      {/* Section commandes récentes */}
+      <RecentOrders />
     </section>
   )
 }
