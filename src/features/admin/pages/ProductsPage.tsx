@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Card } from "@/components/ui/Card"
 import { Badge } from "@/components/ui/Badge"
 import { Search, Plus, Trash, Eye } from "lucide-react"
+import { AddProductModal } from "@/features/admin/components/AddProductModal"
 
 type Product = {
   id: string
@@ -83,6 +84,7 @@ export function ProductsPage() {
   const [selectedStatus, setSelectedStatus] = useState("Tous")
   const [page, setPage] = useState(1)
   const pageSize = 6
+  const [showAddProductModal, setShowAddProductModal] = useState(false)
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
@@ -115,7 +117,10 @@ export function ProductsPage() {
                 Gestion du catalogue BOMBAA
               </p>
             </div>
-            <Plus className="text-text-primary hover:text-brand-primary transition-colors" />
+            <Plus
+              onClick={() => setShowAddProductModal(true)}
+              className="text-text-primary hover:text-brand-primary transition-colors"
+            />
           </div>
         </div>
       </header>
@@ -257,6 +262,10 @@ export function ProductsPage() {
           </nav>
         )}
       </section>
+      <AddProductModal
+        isOpen={showAddProductModal}
+        onClose={() => setShowAddProductModal(false)}
+      />
     </section>
   )
 }
