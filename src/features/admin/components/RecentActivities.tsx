@@ -98,7 +98,7 @@ export function RecentActivities() {
               key={activity.id}
               className="flex items-start gap-3 border-b border-border-default last:border-0 py-3"
             >
-              <config.Icon className={config.color} w-5 h-5 flex-shrink-0 />
+              <config.Icon className={config.color + " w-5 h-5 flex-shrink-0"} />
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between text-sm text-text-secondary mb-1">
                   <span>{activityLabels[activity.event]}</span>
