@@ -14,7 +14,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardPage />} />
-          <Route path="/products" element={<ProductsPage />} />
+          <Route path="products" element={<ProductsPage />} />
         </Route>
       </Routes>
     </main>
