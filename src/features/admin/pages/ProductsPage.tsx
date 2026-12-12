@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Card } from "@/components/ui/Card"
 import { Badge } from "@/components/ui/Badge"
+import { Link } from "react-router-dom"
 import { Search, Plus, Trash, Eye } from "lucide-react"
 
 type Product = {
@@ -115,10 +116,13 @@ export function ProductsPage() {
                 Gestion du catalogue BOMBAA
               </p>
             </div>
-            <Plus
-              onClick={() => alert("L'ajout de produit est actuellement en refonte. Veuillez revenir plus tard.")}
-              className="text-text-primary hover:text-brand-primary transition-colors"
-            />
+            <Link
+              to="/admin/products/new"
+              className="relative inline-flex items-center gap-2 text-text-primary hover:text-brand-primary transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span className="text-sm">Nouveau produit</span>
+            </Link>
           </div>
         </div>
       </header>
