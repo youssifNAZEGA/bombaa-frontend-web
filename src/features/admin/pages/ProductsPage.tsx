@@ -116,7 +116,8 @@ export function ProductsPage() {
               </p>
             </div>
             <Plus
-              className="text-text-primary hover:text-brand-primary transition-colors opacity-50 cursor-not-allowed"
+              onClick={() => alert("L'ajout de produit est actuellement en refonte. Veuillez revenir plus tard.")}
+              className="text-text-primary hover:text-brand-primary transition-colors"
             />
           </div>
         </div>
