@@ -1,0 +1,109 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "T-shirt BOMBAA Logo",
+      "reference": "BOM-SHIRT-001",
+      "brand": "BOMBAA",
+      "category": "Vêtements",
+      "pricePurchase": 1500,
+      "priceSale": 2990,
+      "compareAtPrice": null,
+      "descriptionShort": "T-shirt logo BOMBAA",
+      "descriptionDetail": "T-shirt en coton biologique, coupe regular, motif BOMBAA sur la poitrine",
+      "images": ["/placeholder.svg?height=400&width=400"],
+      "mainImageIndex": 0,
+      "sizes": ["S", "M", "L"],
+      "colors": ["Noir", "Blanc"],
+      "hubs": [
+        { "hub": "Hub principal", "quantity": 50 },
+        { "hub": "Hub secondaire", "quantity": 25 }
+      ],
+      "visibility": "boutique",
+      "miseEnAvant": true,
+      "nouveaute": false,
+      "tags": ["Homme", "Nouvelle collection"],
+      "seoTitle": "T-shirt BOMBAA Logo - Vêtements",
+      "seoDescription": "T-shirt en coton biologique BOMBAA, nouvelle collection",
+      "fuseauHoraire": "Africa/Lome",
+      "publicationDate": "",
+      "publicationHeure": ""
+    },
+    {
+      "id": "2",
+      "name": "Jean Classique Noir",
+      "reference": "BOM-PANT-001",
+      "brand": "BOMBAA",
+      "category": "Vêtements",
+      "pricePurchase": 4500,
+      "priceSale": 7990,
+      "compareAtPrice": null,
+      "descriptionShort": "Jean classique noir BOMBAA",
+      "descriptionDetail": "Jean droit en denim stretch, taille 32, couleur noire profonde",
+      "images": ["/placeholder.svg?height=400&width=400", "/placeholder.svg?height=400&width=400"],
+      "mainImageIndex": 0,
+      "sizes": ["32", "34", "36"],
+      "colors": ["Noir"],
+      "hubs": [
+        { "hub": "Hub principal", "quantity": 12 },
+        { "hub": "Hub déporté", "quantity": 8 }
+      ],
+      "visibility": "boutique",
+      "miseEnAvant": false,
+      "nouveaute": true,
+      "tags": ["Homme", "Soldes"],
+      "seoTitle": "Jean Classique Noir - Vêtements",
+      "seoDescription": "Jean droit en denim stretch BOMBAA, taille 32-36",
+      "fuseauHoraire": "Africa/Lome",
+      "publicationDate": "",
+      "publicationHeure": ""
+    },
+    {
+      "id": "3",
+      "name": "Basketball BOMBAA",
+      "reference": "BOM-ACC-001",
+      "brand": "BOMBAA",
+      "category": "Accessoires",
+      "pricePurchase": 2500,
+      "priceSale": 4550,
+      "compareAtPrice": null,
+      "descriptionShort": "Basketball BOMBAA officiel",
+      "descriptionDetail": "Basketball officiel taille 7, adhérence optimisée, logo BOMBAA",
+      "images": ["/placeholder.svg?height=400&width=400"],
+      "mainImageIndex": 0,
+      "sizes": [],
+      "colors": ["Orange"],
+      "hubs": [
+        { "hub": "Hub principal", "quantity": 89 }
+      ],
+      "visibility": "boutique",
+      "miseEnAvant": false,
+      "nouveaute": false,
+      "tags": ["Enfant", "Sport"],
+      "seoTitle": "Basketball BOMBAA - Accessoires",
+      "seoDescription": "Basketball officiel taille 7 BOMBAA",
+      "fuseauHoraire": "Africa/Lome",
+      "publicationDate": "",
+      "publicationHeure": ""
+    }
+  ],
+
+  "brands": [
+    { "id": 1, "name": "BOMBAA", "country": "Côte d'Ivoire" },
+    { "id": 2, "name": "Nike", "country": "États-Unis" },
+    { "id": 3, "name": "Adidas", "country": "Allemagne" },
+    { "id": 4, "name": "Puma", "country": "France" }
+  ],
+
+  "categories": [
+    { "id": 1, "name": "Vêtements" },
+    { "id": 2, "name": "Accessoires" },
+    { "id": 3, "name": "Chaussures" }
+  ],
+
+  "hubs": [
+    { "id": 1, "name": "Hub principal", "location": "Abidjan" },
+    { "id": 2, "name": "Hub secondaire", "location": "Bouaké" },
+    { "id": 3, "name": "Hub déporté", "location": "Koudougou" }
+  ]
+}
