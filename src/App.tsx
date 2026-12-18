@@ -1,24 +1,22 @@
-import { Routes, Route } from "react-router-dom"
-import { DashboardPage } from "@/features/admin/pages/DashboardPage"
-import { AdminLayout } from "./components/layout/AdminLayout"
-import { ProductsPage } from "@/features/admin/pages/ProductsPage"
-import { ProductsNewPage } from "@/features/admin/pages/ProductsNewPage"
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AppShell } from '@/components/app-shell'; // Votre composant Efferd
+import { UserLayout } from '@/components/layouts/UserLayout';
 
-function Home() {
-  return <div>Accueil</div>
-}
-
-export default function App() {
+export function App() {
   return (
-    <main className="min-h-screen bg-surface-default text-text-primary">
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="products" element={<ProductsPage />} />
-          <Route path="products/new" element={<ProductsNewPage />} />
+        {/* Interface Utilisateur */}
+        <Route element={<UserLayout />}>
+          <Route path="/" element={<div>Accueil Utilisateur</div>} />
+        </Route>
+
+        {/* Interface Admin (Template Efferd) */}
+        <Route path="/admin" element={<AppShell />}>
+          <Route index element={<div>Tableau de bord Admin</div>} />
+          <Route path="users" element={<div>Gestion des utilisateurs</div>} />
         </Route>
       </Routes>
-    </main>
-  )
+  );
 }
+
+export default App;

@@ -6,11 +6,14 @@ import { BrowserRouter } from 'react-router-dom'
 
 import './index.css'
 import App from './App'
+import { TooltipProvider } from './components/ui/tooltip'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <TooltipProvider>
     <BrowserRouter>
-      <App />
+      <App />  
     </BrowserRouter>
+    </TooltipProvider>
   </StrictMode>,
 )
